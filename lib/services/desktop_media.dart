@@ -30,6 +30,12 @@ String desktopCoreLibraryPath() {
   if (bundled.existsSync()) {
     return CoreLibraryManager.instance.resolveDesktopLibraryPath(bundled.path);
   }
+  final localRustCore = File('rust/target/release/fqapi_core.dll');
+  if (localRustCore.existsSync()) {
+    return CoreLibraryManager.instance.resolveDesktopLibraryPath(
+      localRustCore.absolute.path,
+    );
+  }
   final version = RegExp(
     r'^version:\s*(\S+)\s*$',
     multiLine: true,
